@@ -1,0 +1,153 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true"
+    CodeFile="MasterPagePrincipal.master.cs"
+    Inherits="Casa_de_Apostas.MasterPagePrincipal" %>
+
+<!DOCTYPE html>
+<html lang="pt">
+<head runat="server">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta charset="utf-8" />
+    <title>ENGBET</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/wstrap.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+
+        .navbar-brand {
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+        }
+
+        footer {
+            background-color: #212529;
+            color: #ccc;
+            padding: 25px 0;
+            margin-top: 60px;
+        }
+
+        footer a {
+            color: #ccc;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+        @media (max-width: 576px) {
+                  .btn {
+            padding: 12px;
+            font-size: 1rem;
+                  }
+         }
+
+    </style>
+</head>
+
+<body>
+<form runat="server">
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="index.aspx">ENGBET</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+
+                <!-- LINKS PRINCIPAIS -->
+                <ul class="navbar-nav me-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.aspx">Início</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="Apostar.aspx">Apostar</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="Deposito.aspx">Depósito</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="Saques.aspx">Saques</a>
+                    </li>
+
+                    <!-- ADMIN -->
+                    <asp:PlaceHolder runat="server" ID="phAdminLink">
+                        <li class="nav-item">
+                            <a class="nav-link text-warning fw-bold" href="AdminPanel.aspx">
+                                Painel Admin
+                            </a>
+                        </li>
+                    </asp:PlaceHolder>
+
+                </ul>
+
+                <!-- ÁREA DO UTILIZADOR -->
+                <div class="d-flex flex-column flex-lg-row align-items-start align-items-lg-center gap-2 gap-lg-3 text-white mt-3 mt-lg-0">
+
+
+                    <span>
+                        👤 <asp:Label ID="lblUsuario" runat="server" />
+                    </span>
+
+                    <span id="saldoBox" runat="server">
+                        💰 <asp:Label ID="lblSaldo" runat="server" /> AOA
+                    </span>
+
+                    <asp:Button ID="btnLogout"
+                        runat="server"
+                        Text="Sair"
+                        CssClass="btn btn-sm btn-outline-light"
+                        OnClick="btnLogout_Click"
+                        Visible="false" />
+
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTEÚDO -->
+    <main class="container mt-4">
+        <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container text-center">
+
+            <div class="mb-2">
+                <a href="Ajuda.aspx" class="me-3">Ajuda</a>
+                <a href="Sobre.aspx" class="me-3">Sobre</a>
+                <a href="Contactos.aspx">Contactos</a>
+            </div>
+
+            <div>
+                © <%: DateTime.Now.Year %> ENGBET — Plataforma de Apostas
+            </div>
+
+        </div>
+    </footer>
+
+</form>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+
+
+
+
+
+</html>
