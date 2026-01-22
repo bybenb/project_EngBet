@@ -6,7 +6,8 @@ packages
 
 mamacita/
 
-docs/
+# docs/
 
 .env
 
+rer.md
