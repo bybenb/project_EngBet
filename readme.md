@@ -48,6 +48,9 @@ CasaAposta
     | 
     | > App_Data/                              # arquivos ldf, mdf (Banco de dados)
     | > docs/
+    |   | > Apoie.md                           # Como apoiar o projeto
+    |   | > Como_Usar.md                       # Guia de utilização
+    |   | > Criadores.md                       # Informações sobre os criadores
     | > fonts/
     | > Content/
     | > App_Code/
